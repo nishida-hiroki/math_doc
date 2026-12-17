@@ -1,0 +1,123 @@
+\documentclass[dvipdfmx,a4paper,12pt]{jsarticle}
+
+% パッケージ
+\usepackage{amsmath,amssymb,amsthm,bm,mathtools}
+\usepackage{graphicx}
+\usepackage{url}
+\usepackage[dvipdfmx,hidelinks]{hyperref}
+\usepackage{pxjahyper}
+\usepackage{color}
+\definecolor{TiffanyBlue}{RGB}{10, 186, 181}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\href{https://www.koito.co.jp}{\includegraphics[height=1cm]
+{../figures/IMG_3840(1).jpeg}}} % ロゴ画像のパスを変更してください
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+
+% リンクをティファニーブルー+下線にするコマンド
+\newcommand{\uref}[1]{\hyperref[#1]{\textcolor{TiffanyBlue}{\underline{\ref*{#1}}}}}
+
+% 定義する用語を太字にするコマンド
+\newcommand{\term}[1]{\textbf{\boldmath #1}}
+
+% 定理環境
+\newtheorem{theorem}{定理}[section]
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{corollary}[theorem]{系}
+\newtheorem{example}[theorem]{例}
+\newtheorem{remark}[theorem]{注意}
+
+
+% タイトル
+\title{統計}
+\author{電子開発部 西田大樹}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\section{はじめに}
+
+\section{データ行列}
+
+\begin{definition}[$d$ 次元データ]\label{def:ddimdata}
+    $n, d \in \mathbb{N}$ とする．
+    $\mathbb{R}^d$ の元の有限列 $(\bm{x}_1, \bm{x}_2, \dots, \bm{x}_n)$ を
+    \term{サンプルサイズ $n$ の $d$ 次元データ}という．
+    各 $\bm{x}_i \in \mathbb{R}^d$ を\term{サンプル}という．
+\end{definition}
+
+\begin{definition}[データ行列]\label{def:datamatrix}
+    $(\bm{x}_1, \dots, \bm{x}_n)$ をサンプルサイズ $n$ の $d$ 次元データとし，
+    \begin{equation}
+        \bm{x}_i =
+        \begin{pmatrix}
+            x_{i1} \\
+            \vdots \\
+            x_{id}
+        \end{pmatrix}
+        \quad (i = 1, \dots, n)
+    \end{equation}
+    とする．
+    各サンプルを転置して並べた行列
+    \begin{equation}
+        X =
+        \begin{pmatrix}
+            \bm{x}_1^\top \\
+            \bm{x}_2^\top \\
+            \vdots \\
+            \bm{x}_n^\top
+        \end{pmatrix}
+        =
+        \begin{pmatrix}
+            x_{11} & x_{12} & \cdots & x_{1d} \\
+            x_{21} & x_{22} & \cdots & x_{2d} \\
+            \vdots & \vdots & \ddots & \vdots \\
+            x_{n1} & x_{n2} & \cdots & x_{nd}
+        \end{pmatrix}
+        \in \mathbb{R}^{n \times d}
+    \end{equation}
+    を\term{データ行列}という．
+    また，$X$ の第 $j$ 列を\term{第 $j$ 変数}という．
+\end{definition}
+
+\begin{definition}[中心化]\label{def:centering}
+    $(\bm{x}_1, \dots, \bm{x}_n)$ をサンプルサイズ $n$ の $d$ 次元データとする．
+    \begin{equation}
+        \bar{\bm{x}} = \frac{1}{n} \left( \bm{x}_1 + \bm{x}_2 + \cdots + \bm{x}_n \right) \in \mathbb{R}^d
+    \end{equation}
+    を\term{平均ベクトル}という．
+    ただし，ここでの和は $\mathbb{R}^d$ におけるベクトルの和，
+    $\frac{1}{n}$ との積はスカラー倍である．
+    各サンプルから平均ベクトルを引いた $\tilde{\bm{x}}_i = \bm{x}_i - \bar{\bm{x}}$ $(i = 1, \dots, n)$ を並べた行列
+    \begin{equation}
+        \tilde{X} =
+        \begin{pmatrix}
+            \tilde{\bm{x}}_1^\top \\
+            \tilde{\bm{x}}_2^\top \\
+            \vdots \\
+            \tilde{\bm{x}}_n^\top
+        \end{pmatrix}
+        \in \mathbb{R}^{n \times d}
+    \end{equation}
+    を\term{中心化データ行列}といい，$\bm{x}_i$ から $\tilde{\bm{x}}_i$ を得る操作を\term{中心化}という．
+\end{definition}
+
+\begin{definition}[標本共分散行列]\label{def:samplecov}
+    $(\bm{x}_1, \dots, \bm{x}_n)$ をサンプルサイズ $n$ の $d$ 次元データとし，
+    $\tilde{\bm{x}}_i = \bm{x}_i - \bar{\bm{x}}$ $(i = 1, \dots, n)$，
+    $\tilde{X}$ をその中心化データ行列とする．
+    \begin{equation}
+        S = \frac{1}{n} \left( \tilde{\bm{x}}_1 \tilde{\bm{x}}_1^\top + \tilde{\bm{x}}_2 \tilde{\bm{x}}_2^\top + \cdots + \tilde{\bm{x}}_n \tilde{\bm{x}}_n^\top \right)
+        = \frac{1}{n} \tilde{X}^\top \tilde{X} \in \mathbb{R}^{d \times d}
+    \end{equation}
+    を\term{標本共分散行列}という．
+    ただし，ここでの和は $\mathbb{R}^{d \times d}$ における行列の和，
+    $\frac{1}{n}$ との積はスカラー倍である．
+\end{definition}
+
+\end{document}
