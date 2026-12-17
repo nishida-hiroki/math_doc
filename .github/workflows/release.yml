@@ -52,6 +52,17 @@ jobs:
               cp "$dir/$base.pdf" "dist/$base.pdf"
             done
 
+            {
+              echo '<!DOCTYPE html>'
+              echo '<html lang="ja"><head><meta charset="utf-8"><title>math_doc</title></head><body>'
+              echo '<h1>math_doc</h1><ul>'
+              for pdf in dist/*.pdf; do
+                name="$(basename "$pdf")"
+                echo "<li><a href=\"$name\">$name</a></li>"
+              done
+              echo '</ul></body></html>'
+            } > dist/index.html
+
       - name: Upload PDFs as workflow artifact
         uses: actions/upload-artifact@v7
         with:
@@ -66,20 +77,6 @@ jobs:
           target_commitish: ${{ github.sha }}
           files: dist/*.pdf
           generate_release_notes: true
-
-      - name: Make index page
-        run: |
-          set -eu
-          {
-            echo '<!DOCTYPE html>'
-            echo '<html lang="ja"><head><meta charset="utf-8"><title>math_doc</title></head><body>'
-            echo '<h1>math_doc</h1><ul>'
-            for pdf in dist/*.pdf; do
-              name="$(basename "$pdf")"
-              echo "<li><a href=\"$name\">$name</a></li>"
-            done
-            echo '</ul></body></html>'
-          } > dist/index.html
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v4
